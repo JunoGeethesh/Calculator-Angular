@@ -1,0 +1,77 @@
+<div class="calculator">
+
+<div class="display-box">
+  <div class="expression">{{ expression }}</div>
+  <div class="result">{{ display || '0'}}</div>
+</div>
+ 
+  <div class="memory-buttons">
+    <button (click)="mc()">MC</button>
+    <button (click)="mr()">MR</button>
+    <button (click)="mPlus()">M+</button>
+    <button (click)="mMinus()">M-</button>
+    <button (click)="ms()">MS</button>
+    <button (click)="toggleMemoryPanel()">M↓</button>
+  </div>
+
+ 
+  <div class="memory-panel" *ngIf="showMemoryPanel">
+
+    <div class="memory-header">
+      <span>Memory</span>
+      <button (click)="clearAllMemory()">🗑</button>
+    </div>
+
+    <div class="memory-list">
+      <div class="memory-item"
+           *ngFor="let item of memoryList; let i = index"
+           (click)="selectMemory(i)">
+
+        <span>{{ item }}</span>
+
+        <div class="memory-actions" *ngIf="selectedIndex === i">
+          <button (click)="mPlusItem(i)">M+</button>
+          <button (click)="mMinusItem(i)">M-</button>
+          <button (click)="deleteItem(i)">MC</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+  <div class="buttons">
+    <button (click)="percent()">%</button>
+    <button (click)="ce()">CE</button>
+    <button (click)="clear()">C</button>
+    <button (click)="delete()">⌫</button>
+
+    <button (click)="square()">x²</button>
+    <button></button>
+    <button></button>
+    <button (click)="operator('÷')">÷</button>
+
+    <button (click)="number(7)">7</button>
+    <button (click)="number(8)">8</button>
+    <button (click)="number(9)">9</button>
+    <button (click)="operator('×')">×</button>
+
+    <button (click)="number(4)">4</button>
+    <button (click)="number(5)">5</button>
+    <button (click)="number(6)">6</button>
+    <button (click)="operator('-')">−</button>
+
+    <button (click)="number(1)">1</button>
+    <button (click)="number(2)">2</button>
+    <button (click)="number(3)">3</button>
+    <button (click)="operator('+')">+</button>
+
+    <button (click)="toggleSign()">+/-</button>
+    <button (click)="number(0)">0</button>
+    <button (click)="decimal()">.</button>
+    <button class="equal" (click)="calculate()">=</button>
+  </div>
+
+</div>
